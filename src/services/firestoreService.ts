@@ -18,6 +18,7 @@ import {
   writeBatch,
 } from 'firebase/firestore';
 import { ADMIN_EMAIL, db, handleFirestoreError, OperationType } from '../firebase';
+import { INITIAL_SPECIMENS } from '../data/specimens';
 import {
   BotanicalTaxonomies,
   ConciergeMessage,
@@ -30,6 +31,9 @@ import {
 } from '../types/botanical';
 
 const ID_PATTERN = /^[a-zA-Z0-9_-]+$/;
+const DEFAULT_SPECIMEN_IMAGES = new Map(
+  INITIAL_SPECIMENS.map(({ id, imageUrl }) => [id, imageUrl])
+);
 
 export function sanitizeId(raw: string, prefix = 'id'): string {
   const cleaned = raw.replace(/[^a-zA-Z0-9_-]/g, '-').slice(0, 120);
@@ -263,8 +267,9 @@ export function subscribeToSpecimens(
     (snapshot) => {
       const list: Specimen[] = snapshot.docs.map((d) => {
         const data = d.data();
+        const id = String(data.id ?? d.id);
         return {
-          id: String(data.id ?? d.id),
+          id,
           commonName: String(data.commonName ?? ''),
           latinName: String(data.latinName ?? ''),
           family: String(data.family ?? ''),
@@ -282,7 +287,10 @@ export function subscribeToSpecimens(
           isRareSeasonal: Boolean(data.isRareSeasonal),
           provenanceNote: String(data.provenanceNote ?? ''),
           careGuide: String(data.careGuide ?? ''),
-          imageUrl: String(data.imageUrl ?? ''),
+          imageUrl:
+            String(data.imageUrl ?? '').trim() ||
+            DEFAULT_SPECIMEN_IMAGES.get(id) ||
+            '/assets/aistudio/wholsale_a950266d.jpg',
         };
       });
       if (list.length > 0) {
