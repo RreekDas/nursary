@@ -39,3 +39,9 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify published site
+        env:
+          SITE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          page="$(curl --fail --show-error --location --retry 8 --retry-delay 10 "$SITE_URL")"
+          printf '%s' "$page" | grep -Fq '<title>Farmers Friend'
