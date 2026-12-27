@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Menu, MessageSquare, ShieldCheck, User, X } from 'lucide-react';
 import { UserProfile } from '../types/botanical';
+import { resolveAssetUrl } from '../utils/assetUrl';
 
 interface NavbarProps {
   onNavigateSection: (sectionId: string) => void;
@@ -64,7 +65,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         >
           {!logoError ? (
             <img
-              src="/assets/aistudio/logo_10d5cff1.png"
+              src={resolveAssetUrl('/assets/aistudio/logo_10d5cff1.png')}
               alt="Farmers Friend — One Stop Botanical Solution"
               referrerPolicy="no-referrer"
               onError={() => setLogoError(true)}

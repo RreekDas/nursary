@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { DEFAULT_HERO_BANNER, SHOWROOM_HERO_IMAGES } from '../data/specimens';
 import { HeroBannerConfig } from '../types/botanical';
+import { resolveAssetUrl } from '../utils/assetUrl';
 
 interface HeroProps {
   specimenCount: number;
@@ -75,7 +76,7 @@ export const Hero: React.FC<HeroProps> = ({
               >
                 {!hasFailed ? (
                   <img
-                    src={slide.url}
+                    src={resolveAssetUrl(slide.url)}
                     alt={slide.label}
                     referrerPolicy="no-referrer"
                     onError={() =>
@@ -184,7 +185,7 @@ export const Hero: React.FC<HeroProps> = ({
                       }`}
                     >
                       <img
-                        src={slide.url}
+                        src={resolveAssetUrl(slide.url)}
                         alt={slide.label}
                         referrerPolicy="no-referrer"
                         className="w-full h-full object-cover"

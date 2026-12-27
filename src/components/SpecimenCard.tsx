@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { formatINR } from '../data/specimens';
 import { Specimen } from '../types/botanical';
+import { resolveAssetUrl } from '../utils/assetUrl';
 import { LightSunMicroIcon, WaterDropMicroIcon, WhatsAppGlyph } from './BotanicalIcons';
 
 interface SpecimenCardProps {
@@ -29,7 +30,7 @@ export const SpecimenCard: React.FC<SpecimenCardProps> = ({
         >
           {!imgError && specimen.imageUrl ? (
             <img
-              src={specimen.imageUrl}
+              src={resolveAssetUrl(specimen.imageUrl)}
               alt={`${specimen.commonName} (${specimen.latinName})`}
               referrerPolicy="no-referrer"
               onError={() => setImgError(true)}

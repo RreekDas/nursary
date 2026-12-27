@@ -45,3 +45,6 @@ jobs:
         run: |
           page="$(curl --fail --show-error --location --retry 8 --retry-delay 10 "$SITE_URL")"
           printf '%s' "$page" | grep -Fq '<title>Farmers Friend'
+          for asset in wholsale_a950266d.jpg delivary_28a886b5.jpg whychoose_1eff78d9.jpg logo_10d5cff1.png; do
+            curl --fail --show-error --location "$SITE_URL/assets/aistudio/$asset" --output /dev/null
+          done

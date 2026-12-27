@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { formatINR, NURSERY_PRESET_IMAGES } from '../data/specimens';
 import { compressImageFileToDataUrl } from '../services/firestoreService';
+import { resolveAssetUrl } from '../utils/assetUrl';
 import {
   BotanicalTaxonomies,
   ConciergeThread,
@@ -700,7 +701,7 @@ export const AdminDrawer: React.FC<AdminDrawerProps> = ({
                 </div>
                 <div className="relative aspect-[4/3] w-full rounded-xl overflow-hidden border border-[#E8E5DF] bg-[#EFEEEC]">
                   <img
-                    src={draftBanner.imageUrl}
+                    src={resolveAssetUrl(draftBanner.imageUrl)}
                     alt={draftBanner.captionTitle}
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover"
@@ -787,7 +788,7 @@ export const AdminDrawer: React.FC<AdminDrawerProps> = ({
                         }`}
                       >
                         <img
-                          src={preset.url}
+                          src={resolveAssetUrl(preset.url)}
                           alt={preset.label}
                           referrerPolicy="no-referrer"
                           className="w-full h-full object-cover"
@@ -904,7 +905,7 @@ export const AdminDrawer: React.FC<AdminDrawerProps> = ({
               >
                 <div className="flex items-center gap-3.5 min-w-0">
                   <img
-                    src={item.imageUrl}
+                    src={resolveAssetUrl(item.imageUrl)}
                     alt={item.commonName}
                     referrerPolicy="no-referrer"
                     className="w-14 h-16 rounded-lg object-cover bg-[#F4F3F1] shrink-0"
@@ -995,7 +996,7 @@ export const AdminDrawer: React.FC<AdminDrawerProps> = ({
                   }`}
                 >
                   <img
-                    src={editingSpecimen.imageUrl}
+                    src={resolveAssetUrl(editingSpecimen.imageUrl)}
                     alt="Collection item preview"
                     referrerPolicy="no-referrer"
                     className="w-16 h-20 rounded-lg object-cover bg-[#F4F3F1] shrink-0"
@@ -1038,7 +1039,7 @@ export const AdminDrawer: React.FC<AdminDrawerProps> = ({
                       }`}
                     >
                       <img
-                        src={preset.url}
+                        src={resolveAssetUrl(preset.url)}
                         alt={preset.label}
                         referrerPolicy="no-referrer"
                         className="w-full h-full object-cover"

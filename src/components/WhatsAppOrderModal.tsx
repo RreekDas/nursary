@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Check, Copy, ExternalLink, LogIn, X } from 'lucide-react';
 import { formatINR, PLANTER_PAIRINGS } from '../data/specimens';
 import { OrderInquiry, PlanterPairing, Specimen, UserProfile } from '../types/botanical';
+import { resolveAssetUrl } from '../utils/assetUrl';
 import { WhatsAppGlyph } from './BotanicalIcons';
 
 interface WhatsAppOrderModalProps {
@@ -246,7 +247,7 @@ export const WhatsAppOrderModal: React.FC<WhatsAppOrderModalProps> = ({
             {specimen && (
               <div className="p-3.5 rounded-xl bg-[#F9F8F6] border border-[#E8E5DF] flex items-center gap-3.5">
                 <img
-                  src={specimen.imageUrl}
+                  src={resolveAssetUrl(specimen.imageUrl)}
                   alt={specimen.commonName}
                   referrerPolicy="no-referrer"
                   className="w-14 h-16 rounded-lg object-cover shrink-0"

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { MapPin, MessageSquare, Phone } from 'lucide-react';
 import { formatINR } from '../data/specimens';
 import { OrderInquiry } from '../types/botanical';
+import { resolveAssetUrl } from '../utils/assetUrl';
 import { WhatsAppGlyph } from './BotanicalIcons';
 
 interface ConservatorySectionProps {
@@ -125,7 +126,7 @@ export const ConservatorySection: React.FC<ConservatorySectionProps> = ({
         <div className="flex items-center gap-4">
           {!logoError && (
             <img
-              src="/assets/aistudio/logo_10d5cff1.png"
+              src={resolveAssetUrl('/assets/aistudio/logo_10d5cff1.png')}
               alt="Farmers Friend"
               referrerPolicy="no-referrer"
               onError={() => setLogoError(true)}

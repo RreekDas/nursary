@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowLeft, Check, Minus, Plus } from 'lucide-react';
 import { formatINR, PLANTER_PAIRINGS } from '../data/specimens';
 import { PlanterPairing, Specimen } from '../types/botanical';
+import { resolveAssetUrl } from '../utils/assetUrl';
 import { LightSunMicroIcon, WaterDropMicroIcon, WhatsAppGlyph } from './BotanicalIcons';
 
 interface SpecimenDetailViewProps {
@@ -50,7 +51,7 @@ export const SpecimenDetailView: React.FC<SpecimenDetailViewProps> = ({
             <div className="relative aspect-[4/5] w-full rounded-2xl overflow-hidden border border-[#E8E5DF] bg-[#F4F3F1]">
               {!imgError && specimen.imageUrl ? (
                 <img
-                  src={specimen.imageUrl}
+                  src={resolveAssetUrl(specimen.imageUrl)}
                   alt={`${specimen.commonName} (${specimen.latinName})`}
                   referrerPolicy="no-referrer"
                   onError={() => setImgError(true)}
@@ -324,7 +325,7 @@ export const SpecimenDetailView: React.FC<SpecimenDetailViewProps> = ({
                   className="group text-left bg-white border border-[#E8E5DF] rounded-2xl p-4 flex items-center gap-4 ambient-flora-hover cursor-pointer"
                 >
                   <img
-                    src={item.imageUrl}
+                    src={resolveAssetUrl(item.imageUrl)}
                     alt={item.commonName}
                     referrerPolicy="no-referrer"
                     className="w-20 h-24 object-cover rounded-lg bg-[#F4F3F1] shrink-0"
