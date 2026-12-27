@@ -54,7 +54,7 @@ jobs:
           product_images="$(printf '%s' "$script" | grep -oE '/nursary/assets/specimen_[A-Za-z0-9._/-]+\.jpg' | sort -u)"
           test "$(printf '%s\n' "$product_images" | grep -c .)" -ge 5
           while IFS= read -r image; do
-            curl --fail --show-error --location "${SITE_URL%/}$image" --output /dev/null
+            curl --fail --show-error --location "${SITE_URL%/nursary/}$image" --output /dev/null
           done <<EOF
           $product_images
           EOF
